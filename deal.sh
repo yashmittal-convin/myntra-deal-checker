@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # === CONFIGURATION ===
-BOT_TOKEN="7634611031:AAGb6wRAh4u7pMJSZ-WBMtnOAjitalC6HK4"
-CHAT_ID="8484674667"
+BOT_TOKEN="${BOT_TOKEN:?Missing BOT_TOKEN}"
+CHAT_ID="${CHAT_ID:?Missing CHAT_ID}"
 URL="https://www.myntra.com/gold-coin?rawQuery=gold%20coin"
 UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
 
