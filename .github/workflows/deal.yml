@@ -1,13 +1,22 @@
 name: Deal Checker
+
 on:
   schedule:
     - cron: "*/10 * * * *"  # every 10 minutes
-  workflow_dispatch:       # allows manual run
+  workflow_dispatch:         # allows manual run from the Actions tab
+
 jobs:
-  check:
+  check-deal:
     runs-on: ubuntu-latest
     steps:
-      - name: Run deal script
-        run: |
-          sudo apt-get update && sudo apt-get install -y curl
-          bash deal.sh
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install curl
+        run: sudo apt-get update && sudo apt-get install -y curl
+
+      - name: Run deal.sh
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: bash deal.sh
