@@ -1,0 +1,13 @@
+name: Deal Checker
+on:
+  schedule:
+    - cron: "*/10 * * * *"  # every 10 minutes
+  workflow_dispatch:       # allows manual run
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run deal script
+        run: |
+          sudo apt-get update && sudo apt-get install -y curl
+          bash deal.sh
