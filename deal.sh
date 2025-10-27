@@ -7,7 +7,7 @@ URL="https://www.myntra.com/gold-coin?rawQuery=gold%20coin"
 UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
 
 # === CHECK PAGE ===
-if curl -s -L -A "$UA" "$URL" | grep -q "BLINKDEAL"; then
+if curl -s -L -A "$UA" "$URL" | grep -q "bank"; then
     MESSAGE="🔥 Blink Deal is LIVE on Myntra Gold Coin! Check now: $URL"
 
     # Send Telegram message and capture HTTP status
