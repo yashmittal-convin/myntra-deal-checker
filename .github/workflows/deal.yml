@@ -2,8 +2,8 @@ name: Deal Checker
 
 on:
   schedule:
-    - cron: "* * * * *"  # every 10 minutes
-  workflow_dispatch:         # allows manual run from the Actions tab
+    - cron: "*/5 * * * *" 
+  workflow_dispatch:         # allows manual run from Actions tab
 
 jobs:
   check-deal:
